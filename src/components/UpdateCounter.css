@@ -1,0 +1,51 @@
+#update-counter-container {
+  display: flex;
+  gap: 10px;
+}
+
+#add-counter-button {
+  font-family: Roboto, sans-serif;
+  height: 30px;
+  border: none;
+  border-radius: 6px;
+  background-color: rgb(96, 201, 96);
+  color: black;
+  cursor: pointer;
+
+  transition: all 0.15s ease;
+  box-shadow: 1px 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+#add-counter-button:hover {
+  background-color: rgb(58, 164, 58);
+
+  transform: translateY(-2px);
+  box-shadow: 1px 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+#add-counter-button:active {
+  background-color: rgb(26, 107, 26);
+  color: white;
+  
+  transition: none;
+  transform: translateY(2px);
+  box-shadow: 1px 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+#counter-update-input-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  
+}
+
+#counter-update-input {
+  width: 30px;
+  text-align: center;
+}
+
+.counter-update-arrow {
+  border: none;
+  cursor: pointer;
+}

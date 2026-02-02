@@ -18,13 +18,9 @@ function App() {
     localStorage.setItem('counters', JSON.stringify(counters));
   }, [counters]);
 
-  console.log(counters);
-
   useEffect(() => {
     localStorage.setItem('counterTrio', JSON.stringify(counterTrio));
   }, [ counterTrio ]);
-
-  console.log(counterTrio);
 
   return (
     <div id="click-tracker-app">

@@ -1,0 +1,8 @@
+#counter-bunch-container {
+  width: 100%;
+  padding: 0 10px;
+  display: flex;
+  /* gap: 20px; */
+  align-items: center;
+  justify-content: space-around;
+}

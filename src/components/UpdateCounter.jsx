@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { v4 } from "uuid";
+import './UpdateCounter.css';
 
 export function UpdateCounter({ counters, setCounters, setCounterTrio }) {
   const [counterTrioIndex, setCounterTrioIndex] = useState(1);
@@ -32,15 +33,34 @@ export function UpdateCounter({ counters, setCounters, setCounterTrio }) {
   return (
     <div id="update-counter-container">
       <button
+        id="add-counter-button"
         onClick={addCounter}
       >Add Counter</button>
 
-      <input 
-        style={{ width: 40 }}
-        type="number"
-        value={counterTrioIndex}
-        onChange={updateCounterTrio}
-      />
+      <div id="counter-update-input-container">
+        <button
+          className="counter-update-arrow"
+          onClick={() => (
+            setCounterTrioIndex(prev => Math.max(1, prev - 1))
+          )} 
+        >◀</button>
+
+        <input 
+          id="counter-update-input"
+          value={counterTrioIndex}
+          onChange={updateCounterTrio}
+        />
+
+        <button
+          className="counter-update-arrow"
+          onClick={() => {
+            const maxTrio = Math.ceil(counters.length / 3);
+            return setCounterTrioIndex(prev => (
+              Math.min(prev + 1, maxTrio)
+            ));
+          }} 
+        >▶</button>
+      </div>
     </div>
   );
 }

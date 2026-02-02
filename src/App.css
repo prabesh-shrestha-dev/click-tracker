@@ -1,7 +1,8 @@
 #click-tracker-app {
-  background-color: aqua;
+  background: linear-gradient(135deg, #667eea, #764ba2);
   height: 50svh;
-  width: 50svh;
+  width: 60svh;
+  border-radius: 10px;
 
   display: flex;
   flex-direction: column;

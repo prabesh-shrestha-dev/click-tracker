@@ -1,4 +1,5 @@
 import { useState } from "react";
+import './Counter.css';
 
 export function Counter({ counters, setCounters, counterId }) {
   const [inputValue, setInputValue] = useState(
@@ -35,28 +36,6 @@ export function Counter({ counters, setCounters, counterId }) {
 
   return (
     <div className="counter-container">
-      <div className="counter">
-        <button
-          onClick={increaseCount}
-        >+</button>
-
-        <input
-          value={inputValue}
-          style={{ width: 20 }}
-          onChange={handleInput}
-        />
-        
-        <button
-          onClick={decreaseCount}
-        >-</button>
-
-        <div>
-          Count: {
-            counters.find(counter => counter.id === counterId)?.count
-          }
-        </div>
-      </div>
-
       <button 
         className="counter-delete-button"
         onClick={() => {
@@ -66,6 +45,34 @@ export function Counter({ counters, setCounters, counterId }) {
           localStorage.removeItem(`input-value-${counterId}`);
         }}
       >X</button>
+
+      <div className="counter">
+        <div className="count">
+          Count: <span>{
+            counters.find(counter => counter.id === counterId)?.count
+          }</span>
+        </div>
+
+        <div className="count-update-container">
+          <button
+            className="count-increase-button"
+            onClick={increaseCount}
+          >+</button>
+
+          <input
+            className="count-input"
+            type="number"
+            value={inputValue}
+            onChange={handleInput}
+          />
+          
+          <button
+            className="count-decrease-button"
+            onClick={decreaseCount}
+          >-</button>
+        </div>
+      </div>
+
     </div>
   );
 }
